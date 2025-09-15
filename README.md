@@ -243,4 +243,4 @@ Run the test script to verify that all services are working:
 ```bash
 python test_services.py
 ```
-https://github.com/karanchettri23-cpu/AI-microservices.git
+https://github.com/karanwantsbest/AI-microservices-platform.git
