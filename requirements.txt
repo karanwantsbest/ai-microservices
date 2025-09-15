@@ -1,27 +1,16 @@
-# Core dependencies for the AI microservices
-langchain==0.2.0
-langchain-community==0.2.0
-langchain-core==0.2.0
-flowise==1.0.0
+# Core dependencies - compatible versions for Python 3.14
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-multipart>=0.0.6
+requests>=2.31.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
 
-# For document processing
-pypdf==4.0.0
-python-docx==0.8.11
+# For document processing (optional - install if needed)
+# pypdf>=4.0.0
+# python-docx>=0.8.11
 
-# Web framework
-fastapi==0.104.1
-uvicorn==0.24.0
-python-multipart==0.0.6
-
-# For API clients
-requests==2.31.0
-
-# Environment management
-python-dotenv==1.0.0
-
-# For vector stores (if needed)
-chromadb==0.4.22
-sentence-transformers==2.2.2
-
-# Utilities
-pydantic==2.5.0
+# For AI features (optional - install manually if needed)
+# langchain>=0.2.0
+# chromadb>=0.4.22
+# sentence-transformers>=2.2.2

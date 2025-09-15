@@ -1,0 +1,21 @@
+{
+  "name": "ai-microservices-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for AI Microservices with Flowise + LangChain",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "start": "vite --host 0.0.0.0 --port 3001"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.6.0",
+    "react-router-dom": "^6.8.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.4.0"
+  }
+}

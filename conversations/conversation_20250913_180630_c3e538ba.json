@@ -1,0 +1,20 @@
+{
+  "id": "c3e538ba-92b2-4b7c-b68e-224fc05268de",
+  "type": "qa",
+  "timestamp": "2025-09-13T18:06:30.567174",
+  "input": {
+    "question": "Test question",
+    "context": ""
+  },
+  "output": {
+    "success": true,
+    "question": "Test question",
+    "answer": "Please provide the test question.  I need the actual question to provide a comprehensive, well-researched answer.  I can handle a wide variety of subjects and question types, including multiple-choice, short answer, essay, problem-solving, and more.  Just give me the question!",
+    "context_provided": false,
+    "ai_powered": true,
+    "model_used": "gemini-1.5-flash-latest",
+    "confidence": "High",
+    "timestamp": "2025-09-13T18:06:30.564854",
+    "attempt_info": "Success on attempt 1"
+  }
+}

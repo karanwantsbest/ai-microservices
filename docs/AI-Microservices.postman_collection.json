@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "AI Microservices with Flowise + LangChain",
+    "description": "Collection for testing AI microservices endpoints",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Main API",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Root Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Text Summarization",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{textSummarizationUrl}}/health",
+              "host": ["{{textSummarizationUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Summarize Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Artificial intelligence (AI) is a wide-ranging branch of computer science concerned with building smart machines capable of performing tasks that typically require human intelligence. AI is an interdisciplinary science with multiple approaches, but advancements in machine learning and deep learning are creating a paradigm shift in virtually every sector of the tech industry. AI systems are designed to mimic human cognitive functions such as learning and problem-solving. The field of AI research was founded on the claim that human intelligence can be so precisely described that a machine can be made to simulate it.\",\n  \"max_length\": 100,\n  \"style\": \"concise\"\n}"
+            },
+            "url": {
+              "raw": "{{textSummarizationUrl}}/summarize",
+              "host": ["{{textSummarizationUrl}}"],
+              "path": ["summarize"]
+            }
+          }
+        },
+        {
+          "name": "Summarize Document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "max_length",
+                  "value": "200",
+                  "type": "text"
+                },
+                {
+                  "key": "style",
+                  "value": "detailed",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{textSummarizationUrl}}/summarize-document",
+              "host": ["{{textSummarizationUrl}}"],
+              "path": ["summarize-document"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Q&A Documents",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/health",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Upload Document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/upload-document",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["upload-document"]
+            }
+          }
+        },
+        {
+          "name": "Ask Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is the main topic discussed in the document?\",\n  \"max_results\": 3\n}"
+            },
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/ask",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["ask"]
+            }
+          }
+        },
+        {
+          "name": "List Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/documents",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["documents"]
+            }
+          }
+        },
+        {
+          "name": "Get Document Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/documents/{{documentId}}",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["documents", "{{documentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Document",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{qaDocumentsUrl}}/documents/{{documentId}}",
+              "host": ["{{qaDocumentsUrl}}"],
+              "path": ["documents", "{{documentId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Learning Path",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{learningPathUrl}}/health",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Learning Path",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Python Programming\",\n  \"current_level\": \"beginner\",\n  \"learning_goals\": [\"Build web applications\", \"Understand data structures\", \"Learn object-oriented programming\"],\n  \"time_commitment\": \"moderate\",\n  \"preferred_formats\": [\"text\", \"video\", \"hands-on\"],\n  \"background_knowledge\": [\"Basic programming concepts\", \"Mathematics\"]\n}"
+            },
+            "url": {
+              "raw": "{{learningPathUrl}}/suggest-path",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["suggest-path"]
+            }
+          }
+        },
+        {
+          "name": "Suggest Path from JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"learning_profile\": {\n    \"topic\": \"Machine Learning\",\n    \"current_level\": \"intermediate\",\n    \"learning_goals\": [\"Build ML models\", \"Understand deep learning\", \"Work with real datasets\"],\n    \"time_commitment\": \"intensive\",\n    \"preferred_formats\": [\"hands-on\", \"video\"]\n  },\n  \"preferences\": {\n    \"time_commitment\": \"moderate\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{learningPathUrl}}/suggest-path-json",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["suggest-path-json"]
+            }
+          }
+        },
+        {
+          "name": "Get Recent Paths",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{learningPathUrl}}/paths",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["paths"]
+            }
+          }
+        },
+        {
+          "name": "Get Supported Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{learningPathUrl}}/topics",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["topics"]
+            }
+          }
+        },
+        {
+          "name": "Analyze Knowledge Gap",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Data Science\",\n  \"current_skills\": [\"Python basics\", \"Statistics\", \"Excel\"],\n  \"target_skills\": [\"Machine Learning\", \"Deep Learning\", \"Data Visualization\", \"Big Data\"]\n}"
+            },
+            "url": {
+              "raw": "{{learningPathUrl}}/analyze-knowledge",
+              "host": ["{{learningPathUrl}}"],
+              "path": ["analyze-knowledge"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "textSummarizationUrl",
+      "value": "http://localhost:8001",
+      "type": "string"
+    },
+    {
+      "key": "qaDocumentsUrl",
+      "value": "http://localhost:8002",
+      "type": "string"
+    },
+    {
+      "key": "learningPathUrl",
+      "value": "http://localhost:8003",
+      "type": "string"
+    },
+    {
+      "key": "documentId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
